@@ -1,7 +1,6 @@
-import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { trackPageView } from './analytics';
 import Header from './components/Header';
 import { MobileMenuProvider } from './context/MobileMenuContext';
 import About from './sections/About';
@@ -98,20 +97,6 @@ const Home = () => (
   </motion.main>
 );
 
-/**
- * RouteTracker — pratimo promene stranica u React Router SPA.
- * GA4 ne vidi history.pushState automatski; ovaj mali komponent
- * šalje page_view event svaki put kad se ruta promeni.
- * Mora biti UNUTAR <Router> da useLocation() radi.
- */
-function RouteTracker() {
-  const location = useLocation();
-  useEffect(() => {
-    trackPageView(location.pathname + location.search, document.title);
-  }, [location]);
-  return null;
-}
-
 function App() {
   return (
     <Router>
@@ -123,7 +108,6 @@ function App() {
         </div>
 
         <div className="relative z-10 px-4">
-          <RouteTracker />
           <Header />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
